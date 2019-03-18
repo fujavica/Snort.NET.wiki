@@ -7,29 +7,29 @@
 * Snort.NET (?)
 
 # Snort Installation
-1) Make sure your system is up to date:
+**1. Make sure your system is up to date:**
 ```	
 apt-get update && apt-get upgrade
 ```
-2) Install dependencies / prerequisites for Snort:
+**2. Install dependencies / prerequisites for Snort:**
 ```
 apt-get install -y build-essential gcc make libpcre3-dev zlib1g-dev libluajit-5.1-dev libpcap-dev openssl libssl-dev libnghttp2-dev libdumbnet-dev bison flex libdnet
 ```
-3) Download and install Data Acquisition library (DAQ):
+**3. Download and install Data Acquisition library (DAQ):**
 ```	
 wget https://www.snort.org/downloads/snort/daq-2.0.6.tar.gz
 tar xvzf daq-2.0.6.tar.gz                     
 cd daq-2.0.6
 ./configure && make && sudo make install
 ```
-4) Download and install Snort:
+**4. Download and install Snort:**
 ```	
 wget https://www.snort.org/downloads/snort/snort-2.9.12.tar.gz
 tar xvzf snort-2.9.12.tar.gz                      
 cd snort-2.9.12
 ./configure --enable-sourcefire && make && sudo make install
 ```
-5) Prepare Snort to run in NIDS mode:<br/>
+**5. Prepare Snort to run in NIDS mode:<br/>**
 Since we don't want Snort to run as root, we need to create an unprivileged account and group for the
 daemon to run under (snort:snort). We will also create a number of files and directories required by
 Snort, and set permissions on those files. Snort will have the following directories: Congurations and rule
@@ -47,17 +47,17 @@ sudo chmod -R 5775 /usr/local/lib/snort_dynamicrules
 sudo chown -R snort:snort /etc/snort
 sudo chown -R snort:snort /var/log/snort
 sudo chown -R snort:snort /usr/local/lib/snort_dynamicrules
-sudo cp etc/* /etc/snort
+cp etc/* /etc/snort
 ```
-6) Download rules:<br/>
+**6. Download rules:<br/>**
 Navigate to [Talos rules page](https://www.snort.org/downloads#rules) to obtain rules which will identify potential threats. You can choose one of the 3 categories of rulesets.
 If you register on [the Snort website](https://www.snort.org) you will gain access to the 2nd tier ruleset.
-Replace the oinkcode in the following command with your personal code (can be found in account details page):
+Replace the oinkcode in the following command with your personal code (can be found in the account details page):
 ```	
 wget https://www.snort.org/rules/snortrules-snapshot-29120.tar.gz?oinkcode=93882121e1333891d6be3051e9d697202bea33d1 -O ~/registered.tar.gz
 sudo tar -xvf ~/registered.tar.gz -C /etc/snort
 ```
-7) Configure _/etc/snort/snort.conf_:<br/>
+**7. Configure _/etc/snort/snort.conf_:<br/>**
 * Find these sections shown below in the configuration file and change the parameters to reflect the examples here.
 ```	
 # Setup the network addresses you are protecting
@@ -77,18 +77,17 @@ var BLACK_LIST_PATH /etc/snort/rules
 output unified2: filename snort.log, limit 128
 output log_tcpdump: tcpdump.log
 ```
-6) Run Snort!
+**8. Run Snort!**
 ```	
 sudo snort -c /etc/snort/snort.conf -u snort -g snort -D
 ```
-# MySQL Installation
-1) Install dependencies / prerequisites for Barnyard with MySQL database:
+
+# Barnyard2 Installation
+**1. Install dependencies / prerequisites for Barnyard and MySQL database:**
 ```
 apt-get install -y mysql-server mysql-client autoconf libtool libmariadbclient-dev default-libmysqlclient-dev
 ```
-2) 
-# Barnyard2
-1) Download and install Barnyard2:
+**2. Download and install Barnyard2:**
 ```
 wget https://github.com/fujavica/barnyard2/archive/master.tar.gz -O barnyard2-Master.tar.gz
 tar zxvf barnyard2-Master.tar.gz
@@ -100,24 +99,57 @@ sudo ldconfig
 make
 sudo make install
 ```
-3) Prepare files
+**3. Setup MySQL Database:**
+```
+sudo mysql
+create database snort;
+USE snort;
+source schemas/create_mysql
+CREATE USER 'snortdb'@'localhost' IDENTIFIED BY 'YOUR_DB_PASSWORD';
+grant create, insert, select, delete, update on snort.* to 'snortdb'@'localhost';
+```
+**4. Prepare files:**
 ```
 sudo cp etc/barnyard2.conf /etc/snort/
 sudo mkdir /var/log/barnyard2
-sudo chown fujak /var/log/barnyard2
+sudo chown snort /var/log/barnyard2
 sudo touch /var/log/snort/barnyard2.waldo
-sudo chown fujak /var/log/snort/barnyard2.waldo
+sudo chown snort /var/log/snort/barnyard2.waldo
 ```
-4) Configure _/etc/snort/barnyard2.conf_
+**5. Configure _/etc/snort/barnyard2.conf_:**
 ```
 # set the appropriate paths to the file(s) your Snort process is using.
 #
-config reference_file:      /etc/snort/reference.config
-config classification_file: /etc/snort/classification.config
+config reference_file:      /etc/snort/etc/reference.config
+config classification_file: /etc/snort/etc/classification.config
 config gen_file:            /etc/snort/gen-msg.map
-config sid_file:            /etc/snort/sid-msg.map
+config sid_file:            /etc/snort/etc/sid-msg.map
 ```
 ```
-# change password to your MySQL password from  step.
+# change username and password according to your MySQL setup.
 output database: log, mysql, user=snortdb password=YOUR_DB_PASSWORD dbname=snort host=localhost
+```
+**6. Run Barnyard2!**
+```
+barnyard2 -c /etc/snort/barnyard2.conf -d /var/log/snort -f merged.log -w /var/log/snort/barnyard2.waldo
+```
+
+# Snort.NET Installation
+**1. Install utilities required for pcap files packet extraction:**
+```
+sudo apt-get install tshark tcpdump
+sudo ln -s /usr/sbin/tcpdump /usr/local/bin/tcpdump
+```
+**2. Download application deployment package that suits your target platform:**
+```
+cd /var/www/
+wget
+
+```
+**2. Configure _appsettings.json_:**
+* Fill your correct MySQL database connection information
+```
+"ConnectionStrings": {
+    "DefaultConnection": "server=127.0.0.1;database=snort;user=snortdb;password=YOUR_DB_PASSWORD;SslMode=none"
+},
 ```
