@@ -1,6 +1,6 @@
 # Installation guide for Debian 9.8, 64bit
 
-## Požadavky
+## Requirements
 
 * Snort (https://www.snort.org/)
 * modified version of Barnyard2 (https://github.com/fujavica/barnyard2)
