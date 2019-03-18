@@ -140,16 +140,22 @@ barnyard2 -c /etc/snort/barnyard2.conf -d /var/log/snort -f merged.log -w /var/l
 sudo apt-get install tshark tcpdump
 sudo ln -s /usr/sbin/tcpdump /usr/local/bin/tcpdump
 ```
-**2. Download application deployment package that suits your target platform:**
+**2. [Download](https://github.com/fujavica/Snort.NET/releases) application deployment package that suits your target platform:**
 ```
 cd /var/www/
-wget
-
+sudo wget https://github.com/fujavica/Snort.NET/releases/download/v0.9-alpha/Snort-dot-net-linux-x64.tar.xz
+sudo tar xf Snort-dot-net-linux-x64.tar.xz
+cd publish
 ```
-**2. Configure _appsettings.json_:**
-* Fill your correct MySQL database connection information
+**3. Configure _publish/appsettings.json_:**<br/>
+Fill your correct MySQL database connection information
 ```
 "ConnectionStrings": {
     "DefaultConnection": "server=127.0.0.1;database=snort;user=snortdb;password=YOUR_DB_PASSWORD;SslMode=none"
 },
 ```
+**4. Start rolling:**
+```
+./razor
+```
+Congratulations! Your interface should now be available on http://[::]:5000
