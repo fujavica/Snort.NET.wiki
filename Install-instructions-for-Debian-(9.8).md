@@ -4,7 +4,7 @@
 
 * Snort (https://www.snort.org/)
 * modified version of Barnyard2 (https://github.com/fujavica/barnyard2)
-* Snort.NET (?)
+* Snort.NET (https://github.com/fujavica/Snort.NET)
 
 # Snort Installation
 **1. Make sure your system is up to date:**
