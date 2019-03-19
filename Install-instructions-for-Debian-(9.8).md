@@ -99,7 +99,12 @@ sudo ldconfig
 make
 sudo make install
 ```
-**3. Setup MySQL Database:**
+**3. Generate signature map file used for database pre-population:**
+```
+python tools/gensidmsgmap.py -2 /etc/snort/rules/!(deleted.rules) > /etc/snort/sid-msg.map
+python tools/gensidmsgmap.py -2 /etc/snort/so_rules/ >> /etc/snort/sid-msg.map
+```
+**4. Setup MySQL Database:**
 ```
 sudo mysql
 create database snort;
@@ -108,7 +113,7 @@ source schemas/create_mysql
 CREATE USER 'snortdb'@'localhost' IDENTIFIED BY 'YOUR_DB_PASSWORD';
 grant create, insert, select, delete, update on snort.* to 'snortdb'@'localhost';
 ```
-**4. Prepare files:**
+**5. Prepare files:**
 ```
 sudo cp etc/barnyard2.conf /etc/snort/
 sudo mkdir /var/log/barnyard2
@@ -116,7 +121,7 @@ sudo chown snort /var/log/barnyard2
 sudo touch /var/log/snort/barnyard2.waldo
 sudo chown snort /var/log/snort/barnyard2.waldo
 ```
-**5. Configure _/etc/snort/barnyard2.conf_:**
+**6. Configure _/etc/snort/barnyard2.conf_:**
 ```
 # set the appropriate paths to the file(s) your Snort process is using.
 #
@@ -129,7 +134,7 @@ config sid_file:            /etc/snort/etc/sid-msg.map
 # change username and password according to your MySQL setup.
 output database: log, mysql, user=snortdb password=YOUR_DB_PASSWORD dbname=snort host=localhost
 ```
-**6. Run Barnyard2!**
+**7. Run Barnyard2!**
 ```
 barnyard2 -c /etc/snort/barnyard2.conf -d /var/log/snort -f merged.log -w /var/log/snort/barnyard2.waldo
 ```
