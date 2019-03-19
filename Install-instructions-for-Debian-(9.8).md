@@ -140,7 +140,7 @@ barnyard2 -c /etc/snort/barnyard2.conf -d /var/log/snort -f merged.log -w /var/l
 sudo apt-get install tshark tcpdump
 sudo ln -s /usr/sbin/tcpdump /usr/local/bin/tcpdump
 ```
-**2. [Download](https://github.com/fujavica/Snort.NET/releases) application deployment package that suits your target platform:**
+**2. [Download](https://github.com/fujavica/Snort.NET/releases) application deployment package that suits your host platform:**
 ```
 cd /var/www/
 sudo wget https://github.com/fujavica/Snort.NET/releases/download/v0.9-alpha/Snort-dot-net-linux-x64.tar.xz
