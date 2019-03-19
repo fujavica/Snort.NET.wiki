@@ -72,7 +72,7 @@ var PREPROC_RULE_PATH /etc/snort/preproc_rules
 var WHITE_LIST_PATH /etc/snort/rules
 var BLACK_LIST_PATH /etc/snort/rules
 ```
-* Enable unified2 and tcmpdump output:
+* Enable unified2 and tcpdump output:
 ```
 output unified2: filename snort.log, limit 128
 output log_tcpdump: tcpdump.log
