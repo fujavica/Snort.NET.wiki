@@ -32,7 +32,7 @@ cd snort-2.9.12
 **5. Prepare Snort to run in NIDS mode:<br/>**
 Since we don't want Snort to run as root, we need to create an unprivileged account and group for the
 daemon to run under (snort:snort). We will also create a number of files and directories required by
-Snort, and set permissions on those files. Snort will have the following directories: Congurations and rule
+Snort, and set permissions on those files. Snort will have the following directories: Configurations and rule
 files in `/etc/snort`. Alerts will be written to `/var/log/snort`. Compiled rules (.so rules) will be stored in
 `/usr/local/lib/snort_dynamicrules`.
 ```	
