@@ -128,7 +128,7 @@ sudo chown snort /var/log/snort/barnyard2.waldo
 config reference_file:      /etc/snort/etc/reference.config
 config classification_file: /etc/snort/etc/classification.config
 config gen_file:            /etc/snort/gen-msg.map
-config sid_file:            /etc/snort/etc/sid-msg.map
+config sid_file:            /etc/snort/sid-msg.map
 ```
 ```
 # change username and password according to your MySQL setup.
