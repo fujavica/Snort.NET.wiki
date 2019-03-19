@@ -158,4 +158,4 @@ Fill your correct MySQL database connection information
 ```
 ./razor
 ```
-Congratulations! Your interface should now be available on http://[::]:5000
+Congratulations! Your Snort interface should now be available on http://[::]:5000
