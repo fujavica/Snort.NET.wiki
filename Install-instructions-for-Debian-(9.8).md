@@ -148,8 +148,8 @@ sudo ln -s /usr/sbin/tcpdump /usr/local/bin/tcpdump
 **2. [Download](https://github.com/fujavica/Snort.NET/releases) application deployment package that suits your host platform:**
 ```
 cd /var/www/
-sudo wget https://github.com/fujavica/Snort.NET/releases/download/v0.9-alpha/Snort-dot-net-linux-x64.tar.xz
-sudo tar xf Snort-dot-net-linux-x64.tar.xz
+sudo wget https://github.com/fujavica/Snort.NET/releases/download/v0.9-alpha/Snort-dot-net_linux-x64.tar.xz
+sudo tar xf Snort-dot-net_linux-x64.tar.xz
 cd publish
 ```
 **3. Configure _publish/appsettings.json_:**<br/>
