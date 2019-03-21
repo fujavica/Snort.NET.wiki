@@ -140,7 +140,7 @@ barnyard2 -c /etc/snort/barnyard2.conf -d /var/log/snort -f merged.log -w /var/l
 ```
 
 # Snort.NET Installation
-**1. Install utilities required for pcap files packet extraction:**
+**1. Install utilities required for pcap files packet extraction and analysis:**
 ```
 sudo apt-get install tshark tcpdump
 sudo ln -s /usr/sbin/tcpdump /usr/local/bin/tcpdump
