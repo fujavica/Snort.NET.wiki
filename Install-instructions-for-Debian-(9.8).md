@@ -85,7 +85,7 @@ sudo snort -c /etc/snort/snort.conf -u snort -g snort -D
 # Barnyard2 Installation
 **1. Install dependencies / prerequisites for Barnyard and MySQL database:**
 ```
-apt-get install -y mysql-server mysql-client autoconf libtool libmariadbclient-dev default-libmysqlclient-dev
+apt-get install -y mysql-server mysql-client autoconf libtool libmariadbclient-dev default-libmysqlclient-dev libgmp-dev
 ```
 **2. Download and install Barnyard2:**
 ```
