@@ -95,7 +95,7 @@ cd barnyard2-master
 autoreconf -fvi -I ./m4
 sudo ln -s /usr/include/dumbnet.h /usr/include/dnet.h
 sudo ldconfig
-./configure --with-mysql --with-mysql-libraries=/usr/lib/x86_64-linux-gnu
+./configure --enable-ipv6 --with-mysql --with-mysql-libraries=/usr/lib/x86_64-linux-gnu
 make
 sudo make install
 ```
