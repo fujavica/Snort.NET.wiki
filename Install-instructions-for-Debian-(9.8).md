@@ -161,6 +161,6 @@ Fill your correct MySQL database connection information
 ```
 **4. Start rolling:**
 ```
-./razor
+./razor --urls=http://*:5000/
 ```
 Congratulations! Your Snort interface should now be available on http://[::]:5000
