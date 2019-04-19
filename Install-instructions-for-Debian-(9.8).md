@@ -150,6 +150,7 @@ sudo ln -s /usr/sbin/tcpdump /usr/local/bin/tcpdump
 cd /var/www/
 sudo wget https://github.com/fujavica/Snort.NET/releases/download/v0.9.1-alpha/Snort-dot-net_linux-x64.zip
 sudo unzip Snort-dot-net_linux-x64.zip
+sudo chown -R snort:snort publish
 cd publish
 ```
 **3. Configure _publish/appsettings.json_:**<br/>
