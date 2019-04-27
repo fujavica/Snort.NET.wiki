@@ -154,10 +154,16 @@ sudo chown -R snort:snort publish
 cd publish
 ```
 **3. Configure _publish/appsettings.json_:**<br/>
-Fill your correct MySQL database connection information
+Fill your correct MySQL database connection information.
 ```
 "ConnectionStrings": {
     "DefaultConnection": "server=127.0.0.1;database=snort;user=snortdb;password=YOUR_DB_PASSWORD;SslMode=none"
+},
+```
+Set the correct path to the Snort log folder.
+```
+"Sources": {
+    "tcpdump_path": "/var/log/snort/"
 },
 ```
 **4. Start rolling:**
