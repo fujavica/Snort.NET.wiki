@@ -4,7 +4,7 @@
 
 * Snort (https://www.snort.org/)
 * modified version of Barnyard2 (https://github.com/fujavica/barnyard2)
-* Snort.NET (https://github.com/fujavica/Snort.NET)
+* Snortnet (https://github.com/fujavica/Snort.NET)
 
 # Snort Installation
 **1. Make sure your system is up to date:**
@@ -139,7 +139,7 @@ output database: log, mysql, user=snortdb password=YOUR_DB_PASSWORD dbname=snort
 barnyard2 -c /etc/snort/barnyard2.conf -d /var/log/snort -f merged.log -w /var/log/snort/barnyard2.waldo
 ```
 
-# Snort.NET Installation
+# Snortnet Installation
 **1. Install utilities required for pcap files packet extraction and analysis:**
 ```
 sudo apt-get install libpcap-dev tshark tcpdump
