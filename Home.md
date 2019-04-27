@@ -1,4 +1,4 @@
-Welcome to the Snort.NET wiki!
+Welcome to the Snortnet wiki!
 
 Install Instructions:
 
