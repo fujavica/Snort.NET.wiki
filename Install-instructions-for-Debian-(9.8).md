@@ -150,8 +150,8 @@ sudo ln -s /usr/sbin/tcpdump /usr/local/bin/tcpdump
 cd /var/www/
 sudo wget https://github.com/fujavica/Snort.NET/releases/download/v1.0/Snortnet-1-0_linux-x64.zip
 sudo unzip Snortnet-1-0_linux-x64.zip
-sudo chown -R snort:snort publish
-cd publish
+sudo chown -R snort:snort linux-x64
+cd linux-x64
 ```
 **3. Configure _publish/appsettings.json_:**<br/>
 Fill your correct MySQL database connection information.
