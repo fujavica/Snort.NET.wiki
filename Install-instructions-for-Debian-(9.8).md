@@ -153,7 +153,7 @@ sudo unzip Snortnet-1-0_linux-x64.zip
 sudo chown -R snort:snort linux-x64
 cd linux-x64
 ```
-**3. Configure _publish/appsettings.json_:**<br/>
+**3. Configure _linux-x64/appsettings.json_:**<br/>
 Fill your correct MySQL database connection information.
 ```
 "ConnectionStrings": {
